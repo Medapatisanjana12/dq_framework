@@ -1,0 +1,2 @@
+encounter_id,patient_id,admit_date,discharge_date,diagnosis_code,temperature_celsius
+101,1.0,2024-01-01,2024-01-02,D1,36.5

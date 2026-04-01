@@ -1,0 +1,25 @@
+rules:
+  - name: patient_id_not_null
+    rule_type: not_null
+    severity: BLOCKING
+    column: patient_id
+
+  - name: patient_id_exists
+    rule_type: referential_integrity
+    severity: BLOCKING
+    column: patient_id
+    reference_file: data/patients.csv
+    reference_column: patient_id
+
+  - name: admit_date_format
+    rule_type: date_format
+    severity: BLOCKING
+    column: admit_date
+    format: "%Y-%m-%d"
+
+  - name: temperature_valid_range
+    rule_type: range_check
+    severity: WARNING
+    column: temperature_celsius
+    min: 35
+    max: 42
